@@ -12,3 +12,7 @@ Route::get('/', function () {
 Route::get('/admin-preview', function () {
     return Inertia::render('AdminPreview');
 })->name('admin.preview');
+
+Route::get('/portal-preview', function () {
+    return Inertia::render('SchoolPortalPreview');
+})->name('portal.preview');
