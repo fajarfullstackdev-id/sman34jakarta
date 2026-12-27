@@ -8,3 +8,7 @@ Route::get('/', function () {
         'appName' => config('app.name', 'SMAN 34 Jakarta'),
     ]);
 })->name('home');
+
+Route::get('/admin-preview', function () {
+    return Inertia::render('AdminPreview');
+})->name('admin.preview');
