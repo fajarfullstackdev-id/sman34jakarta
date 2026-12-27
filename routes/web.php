@@ -16,3 +16,7 @@ Route::get('/admin-preview', function () {
 Route::get('/portal-preview', function () {
     return Inertia::render('SchoolPortalPreview');
 })->name('portal.preview');
+
+Route::get('/parent-portal-preview', function () {
+    return Inertia::render('ParentPortalPreview');
+})->name('parent.portal.preview');
