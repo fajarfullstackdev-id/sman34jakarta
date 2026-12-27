@@ -5,6 +5,7 @@ import {
   Sparkles, Trophy, Users, X
 } from 'lucide-react';
 import { useState } from 'react';
+import ThemeToggle from '../Components/ThemeToggle';
 
 type Props = { appName: string };
 
@@ -63,12 +64,14 @@ export default function Welcome({ appName }: Props) {
               <a className="transition hover:text-blue-600" href="#galeri">Galeri</a>
             </nav>
             <div className="hidden items-center gap-3 lg:flex">
+              <ThemeToggle />
               <button aria-label="Cari" className="rounded-full p-2.5 text-slate-500 hover:bg-slate-100"><Search size={19} /></button>
               <a href="/admin-preview" className="rounded-full bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700">Portal Sekolah <ArrowUpRight className="ml-1 inline" size={14} /></a>
             </div>
-            <button aria-label="Buka menu" onClick={() => setMenuOpen(!menuOpen)} className="rounded-xl border border-slate-200 p-2.5 text-slate-700 lg:hidden">
+            <div className="flex items-center gap-2 lg:hidden"><ThemeToggle />
+            <button aria-label="Buka menu" onClick={() => setMenuOpen(!menuOpen)} className="rounded-xl border border-slate-200 p-2.5 text-slate-700">
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+            </button></div>
           </div>
           {menuOpen && <div className="grid gap-1 border-t border-slate-100 bg-white p-4 text-sm font-semibold lg:hidden">
             {['Beranda', 'Profil', 'Akademik', 'Berita', 'Kegiatan', 'Galeri'].map((item) => <a key={item} href={item === 'Beranda' ? '/' : '#'+item.toLowerCase()} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 hover:bg-blue-50">{item}</a>)}
