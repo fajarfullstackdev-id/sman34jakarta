@@ -1,0 +1,29 @@
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+
+class HomepageTest extends TestCase
+{
+    public function test_public_homepage_renders_successfully(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertInertia(fn ($page) => $page
+            ->component('Welcome')
+            ->has('appName')
+        );
+    }
+
+    public function test_admin_preview_renders_successfully(): void
+    {
+        $response = $this->get('/admin-preview');
+
+        $response->assertOk();
+        $response->assertInertia(fn ($page) => $page
+            ->component('AdminPreview')
+        );
+    }
+}
