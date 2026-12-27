@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import {
-  ArrowRight, ArrowUpRight, Bell, BookOpen, CalendarDays, Camera,
+  ArrowRight, ArrowUpRight, BookOpen, CalendarDays,
   ChevronDown, GraduationCap, Images, LibraryBig, Menu, Search,
   Sparkles, Trophy, Users, X
 } from 'lucide-react';
