@@ -6,6 +6,7 @@ import {
   Users, X
 } from 'lucide-react';
 import { useState } from 'react';
+import ThemeToggle from '../Components/ThemeToggle';
 
 const metrics = [
   { label: 'Total Siswa', value: '—', change: 'Data belum terhubung', icon: GraduationCap, tone: 'blue' },
@@ -61,6 +62,7 @@ export default function AdminPreview() {
       <div><p className="text-sm font-extrabold">Dashboard Sekolah</p><p className="text-[10px] font-medium text-slate-400">SMAN 34 Jakarta · Preview UI</p></div>
      </div>
      <div className="flex items-center gap-2 sm:gap-4">
+      <ThemeToggle />
       <label className="hidden h-10 w-56 items-center gap-2 rounded-xl bg-slate-50 px-3 text-slate-400 md:flex"><Search size={16}/><span className="text-xs">Cari di sistem sekolah...</span></label>
       <button aria-label="Notifikasi" className="relative rounded-xl p-2.5 text-slate-500 hover:bg-slate-100"><Bell size={19}/><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white"/></button>
       <div className="flex items-center gap-2 border-l border-slate-100 pl-3"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-xs font-black text-white">AD</span><span className="hidden sm:block"><b className="block text-xs">Administrator</b><small className="text-[10px] text-slate-400">Preview Account</small></span><ChevronDown size={14} className="hidden text-slate-400 sm:block"/></div>
