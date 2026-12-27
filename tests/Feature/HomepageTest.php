@@ -26,4 +26,14 @@ class HomepageTest extends TestCase
             ->component('AdminPreview')
         );
     }
+
+    public function test_student_portal_preview_renders_successfully(): void
+    {
+        $response = $this->get('/portal-preview');
+
+        $response->assertOk();
+        $response->assertInertia(fn ($page) => $page
+            ->component('SchoolPortalPreview')
+        );
+    }
 }
