@@ -1,4 +1,4 @@
-/ .phpunit.cache
+/.phpunit.cache
 /.phpunit.result.cache
 /.vscode
 /.idea
@@ -17,5 +17,4 @@
 /vendor
 .DS_Store
 Thumbs.db
-.phpunit-watcher.yml
 .phpunit-watcher.yml
