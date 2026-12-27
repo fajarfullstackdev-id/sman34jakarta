@@ -4,7 +4,7 @@ RUN apk add --no-cache \
     bash curl git icu-dev libpng-dev libjpeg-turbo-dev freetype-dev \
     libzip-dev oniguruma-dev mysql-client linux-headers $PHPIZE_DEPS \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) bcmath gd intl opcache pcntl pdo_mysql zip \
+    && docker-php-ext-install -j$(nproc) bcmath gd intl mbstring opcache pcntl pdo_mysql zip \
     && pecl install redis \
     && docker-php-ext-enable redis opcache \
     && apk del $PHPIZE_DEPS
