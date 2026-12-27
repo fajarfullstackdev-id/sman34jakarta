@@ -1,20 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  color-scheme: light;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-}
+:root { color-scheme: light; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; min-width: 320px; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; background: #F7F9FC; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.brand-mark { background: linear-gradient(135deg,#2563EB 0%,#7C3AED 58%,#06B6D4 100%); box-shadow: 0 8px 20px rgba(37,99,235,.2); }
+.hero-glow { background: radial-gradient(ellipse at 75% 12%,rgba(124,58,237,.13),transparent 36%),radial-gradient(ellipse at 8% 60%,rgba(6,182,212,.12),transparent 34%),linear-gradient(180deg,#F8FAFF 0%,#F3F7FF 100%); }
+.tech-gradient-text { background: linear-gradient(95deg,#2563EB 4%,#7C3AED 52%,#06B6D4 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.mobile-bottom-nav { box-shadow: 0 -8px 28px rgba(15,23,42,.07); }
+@media (min-width: 1024px) { .mobile-bottom-nav { display:none; } }
