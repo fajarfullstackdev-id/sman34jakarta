@@ -69,14 +69,28 @@ export default function Welcome({ appName }: Props) {
               <a href="/admin-preview" className="rounded-full bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700">Portal Sekolah <ArrowUpRight className="ml-1 inline" size={14} /></a>
             </div>
             <div className="flex items-center gap-2 lg:hidden"><ThemeToggle />
-            <button aria-label="Buka menu" onClick={() => setMenuOpen(!menuOpen)} className="rounded-xl border border-slate-200 p-2.5 text-slate-700">
+            <button
+              type="button"
+              aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-primary-navigation"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="rounded-xl border border-slate-200 p-2.5 text-slate-700"
+            >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button></div>
           </div>
-          {menuOpen && <div className="grid gap-1 border-t border-slate-100 bg-white p-4 text-sm font-semibold lg:hidden">
-            {['Beranda', 'Profil', 'Akademik', 'Berita', 'Kegiatan', 'Galeri'].map((item) => <a key={item} href={item === 'Beranda' ? '/' : '#'+item.toLowerCase()} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 hover:bg-blue-50">{item}</a>)}
+          {menuOpen && <nav id="mobile-primary-navigation" aria-label="Navigasi utama" className="grid gap-1 border-t border-slate-100 bg-white p-4 text-sm font-semibold lg:hidden">
+            {[
+              { label: 'Beranda', href: '/' },
+              { label: 'Profil', href: '#profil' },
+              { label: 'Akademik', href: '#layanan' },
+              { label: 'Berita', href: '#berita' },
+              { label: 'Kegiatan', href: '#agenda' },
+              { label: 'Galeri', href: '#galeri' },
+            ].map((item) => <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{item.label}</a>)}
             <a href="/admin-preview" className="mt-2 rounded-xl bg-blue-600 px-4 py-3 text-center text-white">Portal Sekolah</a>
-          </div>}
+          </nav>}
         </header>
 
         <section className="relative isolate overflow-hidden">
@@ -132,6 +146,31 @@ export default function Welcome({ appName }: Props) {
           </div>
         </section>
 
+        <section id="galeri" aria-labelledby="gallery-heading" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-700">Momen sekolah</p>
+              <h2 id="gallery-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Galeri Kegiatan</h2>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">Cuplikan suasana belajar dan kolaborasi. Foto pada tahap ini merupakan ilustrasi desain, bukan dokumentasi resmi sekolah.</p>
+            </div>
+            <span className="w-fit rounded-full border border-cyan-100 bg-cyan-50 px-3 py-2 text-[10px] font-extrabold text-cyan-700">GALERI ILUSTRASI</span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {[
+              { src: 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=85', alt: 'Ilustrasi siswa belajar bersama', title: 'Belajar Bersama', size: 'col-span-2 row-span-2' },
+              { src: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=85', alt: 'Ilustrasi kegiatan di ruang kelas', title: 'Ruang Kelas', size: '' },
+              { src: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=85', alt: 'Ilustrasi kegiatan komunitas pendidikan', title: 'Kolaborasi', size: '' },
+              { src: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=85', alt: 'Ilustrasi pembelajaran dan diskusi', title: 'Diskusi', size: '' },
+              { src: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=85', alt: 'Ilustrasi aktivitas akademik', title: 'Aktivitas Akademik', size: '' },
+            ].map((item) => (
+              <figure key={item.title} className={`group relative min-h-36 overflow-hidden rounded-2xl bg-slate-100 ${item.size} `}>
+                <img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="h-full min-h-36 w-full object-cover transition duration-500 group-hover:scale-105" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 to-transparent px-3 pb-3 pt-10 text-xs font-extrabold text-white sm:px-4 sm:pb-4">{item.title}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
         <section id="agenda" className="bg-white py-16 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
             <div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-700">Jangan lewatkan</p><h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">Agenda Sekolah</h2><p className="mt-3 max-w-md text-sm leading-7 text-slate-500">Temukan jadwal dan kegiatan sekolah melalui kalender informasi terpusat.</p><a href="#agenda" className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-xs font-bold text-white">Lihat kalender <ArrowRight size={15}/></a></div>
@@ -150,7 +189,7 @@ export default function Welcome({ appName }: Props) {
         </footer>
 
         <nav className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-slate-200/80 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-xl lg:hidden">
-          {[{label:'Beranda',icon:GraduationCap,href:'/'},{label:'Berita',icon:BookOpen,href:'#berita'},{label:'Agenda',icon:CalendarDays,href:'#agenda'},{label:'Galeri',icon:Images,href:'#galeri'},{label:'Profil',icon:Users,href:'#profil'}].map(({label,icon:Icon,href},i)=><a key={label} href={href} className={`flex flex-col items-center gap-1 py-1 text-[10px] font-bold ${i===0?'text-blue-600':'text-slate-500'}`}><Icon size={19}/>{label}</a>)}
+          {[{label:'Beranda',icon:GraduationCap,href:'/'},{label:'Berita',icon:BookOpen,href:'#berita'},{label:'Agenda',icon:CalendarDays,href:'#agenda'},{label:'Galeri',icon:Images,href:'#galeri'},{label:'Profil',icon:Users,href:'#profil'}].map(({label,icon:Icon,href},i)=><a key={label} href={href} aria-current={i===0 ? 'page' : undefined} className={`flex flex-col items-center gap-1 rounded-lg px-1 py-1 text-[10px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${i===0?'text-blue-600':'text-slate-500'}`}><Icon size={19}/>{label}</a>)}
         </nav>
       </main>
     </>
