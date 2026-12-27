@@ -76,7 +76,7 @@ export default function SchoolPortalPreview() {
         <div id="portal-content" className="mx-auto max-w-[1440px] px-4 py-6 sm:px-7 sm:py-8">
           <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div><p className="text-xs font-bold text-blue-600">STUDENT LEARNING SPACE</p><h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Halo, Siswa! <span>👋</span></h1><p className="mt-2 text-xs text-slate-500">Selamat datang kembali di ruang belajar digitalmu.</p></div>
-            <Badge tone="warning">PREVIEW · DATA ILUSTRASI</Badge>
+            <Badge tone="amber">PREVIEW · DATA ILUSTRASI</Badge>
           </div>
           <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
             <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-violet-600 to-cyan-500 p-6 text-white shadow-xl shadow-blue-600/15 sm:p-8">
